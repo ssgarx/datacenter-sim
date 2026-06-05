@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020617;
+  --foreground: #e2e8f0;
 }
 
 @theme inline {
@@ -12,15 +12,80 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background:
+    radial-gradient(
+      900px 520px at 12% -8%,
+      rgba(56, 189, 248, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      820px 600px at 102% -4%,
+      rgba(168, 85, 247, 0.06),
+      transparent 55%
+    ),
+    var(--background);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Shared dashboard surfaces — keeps cards, titles and stat tiles consistent. */
+@layer components {
+  .panel {
+    @apply rounded-xl border border-slate-800/70 bg-slate-900/50 p-4 shadow-lg shadow-black/20 ring-1 ring-white/[0.02] backdrop-blur-sm;
+  }
+
+  .panel-title {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400;
+  }
+
+  .stat-tile {
+    @apply rounded-lg border border-slate-800/70 bg-slate-950/40 p-3 transition-colors;
+  }
+
+  .stat-tile:hover {
+    @apply border-slate-700/70;
+  }
+
+  .stat-label {
+    @apply text-[10px] font-medium uppercase tracking-[0.1em] text-slate-500;
+  }
+
+  .stat-value {
+    @apply mt-1 font-mono text-xl font-semibold tabular-nums;
+  }
+
+  /* Q&A document blocks for the /explained route. */
+  .qa-card {
+    @apply rounded-lg border border-slate-800/70 bg-slate-950/40 p-4 transition-colors;
+  }
+
+  .qa-card:hover {
+    @apply border-slate-700/60;
+  }
+
+  .qa-badge {
+    @apply mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-sky-500/15 font-mono text-[11px] font-semibold text-sky-300 ring-1 ring-inset ring-sky-400/20;
+  }
+
+  .qa-answer {
+    @apply mt-3 space-y-3 text-sm leading-relaxed text-slate-300;
+  }
+
+  .qa-answer code {
+    @apply rounded bg-slate-800/80 px-1.5 py-0.5 font-mono text-[12px] text-sky-200;
+  }
+
+  .qa-answer strong {
+    @apply font-semibold text-slate-100;
+  }
+
+  .doc-pre {
+    @apply overflow-x-auto rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-[12px] leading-relaxed text-slate-300;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  scroll-behavior: smooth;
 }
